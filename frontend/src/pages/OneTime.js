@@ -107,7 +107,7 @@ function SystemUpgrade3DOverlay() {
             textShadow: "0 4px 14px rgba(245, 158, 11, 0.35)"
           }}
         >
-          সিস্টেম আপগ্রেড চলছে
+          system are under maintenance 
         </h2>
 
         <p
@@ -118,7 +118,7 @@ function SystemUpgrade3DOverlay() {
             lineHeight: "1.5"
           }}
         >
-          নতুন করে সিস্টেমের ঘর ও কাঠামো আপডেট করা হচ্ছে। অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন।
+          The system interface/layout and structure are being newly updated Please wait a moment
         </p>
 
         {/* 3D কাঠ ও কাঠমিস্ত্রি দিয়ে নতুন ঘর বানানোর অ্যানিমেশন সিন */}
@@ -264,7 +264,7 @@ function SystemUpgrade3DOverlay() {
                 marginTop: "2px"
               }}
             >
-              কাঠ কাটা চলছে
+              They are cutting wood.
             </span>
           </div>
 
@@ -306,7 +306,7 @@ function SystemUpgrade3DOverlay() {
                 marginTop: "2px"
               }}
             >
-              ঘর আপডেট
+              Home Update
             </span>
           </div>
 
@@ -340,7 +340,7 @@ function SystemUpgrade3DOverlay() {
             fontWeight: "700"
           }}
         >
-          🏠 নতুন সিস্টেম ঘর তৈরি সম্পন্ন হলেই সব ফিচার স্বাভাবিক হবে
+          🏠 All features will return to normal once the new system room is completed
         </div>
       </div>
     </div>
@@ -3751,8 +3751,10 @@ const styles = {
     padding: "12px",
     boxShadow: "0 0 15px rgba(250, 204, 21, 0.1)"
   },
-  historyCardHeader: {
+    historyCardHeader: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    margin
+    marginBottom: "10px"
+  }
+};
