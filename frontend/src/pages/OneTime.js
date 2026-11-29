@@ -2,6 +2,351 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { API } from "../config";
 
+const systemUpgrade3DStyles = `
+  @keyframes sys3dSceneFloat {
+    0%, 100% { transform: perspective(900px) rotateX(4deg) rotateY(-2deg) translateY(0px); }
+    50% { transform: perspective(900px) rotateX(6deg) rotateY(2deg) translateY(-5px); }
+  }
+  @keyframes sys3dHouseBuild {
+    0% { transform: perspective(700px) rotateX(8deg) scale(0.95); }
+    50% { transform: perspective(700px) rotateX(10deg) rotateY(3deg) scale(1.02); }
+    100% { transform: perspective(700px) rotateX(8deg) scale(0.95); }
+  }
+  @keyframes sys3dRoofDrop {
+    0%, 20% { transform: translateY(-28px) rotateX(18deg) scale(0.94); opacity: 0.7; }
+    55%, 85% { transform: translateY(0px) rotateX(12deg) scale(1); opacity: 1; }
+    100% { transform: translateY(-28px) rotateX(18deg) scale(0.94); opacity: 0.7; }
+  }
+  @keyframes sys3dPlankSlide {
+    0% { transform: translate3d(-45px, 12px, 10px) rotate(-14deg); opacity: 0.35; }
+    50% { transform: translate3d(6px, -4px, 24px) rotate(2deg); opacity: 1; }
+    100% { transform: translate3d(-45px, 12px, 10px) rotate(-14deg); opacity: 0.35; }
+  }
+  @keyframes sys3dChopSwingLeft {
+    0%, 100% { transform: translate3d(0px, 0px, 20px) rotate(-26deg); }
+    50% { transform: translate3d(14px, 6px, 35px) rotate(28deg); }
+  }
+  @keyframes sys3dChopSwingRight {
+    0%, 100% { transform: translate3d(0px, 0px, 20px) rotate(26deg) scaleX(-1); }
+    50% { transform: translate3d(-14px, 6px, 35px) rotate(-28deg) scaleX(-1); }
+  }
+  @keyframes sys3dWorkerBounce {
+    0%, 100% { transform: translate3d(0px, 0px, 25px) scale(1); }
+    50% { transform: translate3d(0px, -8px, 35px) scale(1.06); }
+  }
+  @keyframes sys3dWoodChipFly {
+    0% { transform: translate3d(0px, 0px, 25px) scale(0.6) rotate(0deg); opacity: 1; }
+    100% { transform: translate3d(28px, -26px, 45px) scale(1.1) rotate(140deg); opacity: 0; }
+  }
+  @keyframes sys3dGlowPulse {
+    0%, 100% { box-shadow: 0 0 25px rgba(245, 158, 11, 0.35), inset 0 0 20px rgba(250, 204, 21, 0.12); }
+    50% { box-shadow: 0 0 42px rgba(251, 191, 36, 0.65), inset 0 0 28px rgba(250, 204, 21, 0.25); }
+  }
+`;
+
+function SystemUpgrade3DOverlay() {
+  return (
+    <div
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 2147483647,
+        background:
+          "radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.22) 0%, rgba(15, 23, 42, 0.96) 55%, #020617 100%)",
+        backdropFilter: "blur(10px)",
+        WebkitBackdropFilter: "blur(10px)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "18px",
+        overflowY: "auto",
+        pointerEvents: "auto"
+      }}
+    >
+      <style>{systemUpgrade3DStyles}</style>
+
+      <div
+        style={{
+          width: "100%",
+          maxWidth: "420px",
+          background: "linear-gradient(165deg, #111827 0%, #090d16 100%)",
+          border: "2px solid #f59e0b",
+          borderRadius: "24px",
+          padding: "22px 18px",
+          textAlign: "center",
+          color: "#ffffff",
+          animation: "sys3dGlowPulse 2.6s ease-in-out infinite"
+        }}
+      >
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "6px",
+            background: "rgba(245, 158, 11, 0.18)",
+            border: "1px solid rgba(250, 204, 21, 0.55)",
+            color: "#fde047",
+            padding: "5px 12px",
+            borderRadius: "999px",
+            fontSize: "11px",
+            fontWeight: "800",
+            letterSpacing: "0.6px",
+            marginBottom: "10px"
+          }}
+        >
+          <span>🪵</span>
+          <span>3D SYSTEM UPGRADE IN PROGRESS</span>
+        </div>
+
+        <h2
+          style={{
+            margin: "0 0 6px 0",
+            fontSize: "22px",
+            fontWeight: "900",
+            color: "#fbbf24",
+            textShadow: "0 4px 14px rgba(245, 158, 11, 0.35)"
+          }}
+        >
+          সিস্টেম আপগ্রেড চলছে
+        </h2>
+
+        <p
+          style={{
+            margin: "0 0 16px 0",
+            fontSize: "12.5px",
+            color: "#cbd5e1",
+            lineHeight: "1.5"
+          }}
+        >
+          নতুন করে সিস্টেমের ঘর ও কাঠামো আপডেট করা হচ্ছে। অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন।
+        </p>
+
+        {/* 3D কাঠ ও কাঠমিস্ত্রি দিয়ে নতুন ঘর বানানোর অ্যানিমেশন সিন */}
+        <div
+          style={{
+            position: "relative",
+            height: "215px",
+            borderRadius: "18px",
+            background:
+              "linear-gradient(180deg, #0c192e 0%, #172554 58%, #3b1d0a 58.5%, #78350f 100%)",
+            border: "1.5px solid rgba(251, 191, 36, 0.45)",
+            overflow: "hidden",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            animation: "sys3dSceneFloat 4.5s ease-in-out infinite"
+          }}
+        >
+          {/* উড়ন্ত কাঠের কুচি */}
+          <span
+            style={{
+              position: "absolute",
+              top: "78px",
+              left: "34%",
+              fontSize: "14px",
+              animation: "sys3dWoodChipFly 1.3s ease-out infinite"
+            }}
+          >
+            🪵
+          </span>
+          <span
+            style={{
+              position: "absolute",
+              top: "74px",
+              right: "34%",
+              fontSize: "13px",
+              animation: "sys3dWoodChipFly 1.5s ease-out 0.4s infinite"
+            }}
+          >
+            ✨
+          </span>
+
+          {/* ৩ডি নতুন সিস্টেম ঘর */}
+          <div
+            style={{
+              position: "relative",
+              width: "126px",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              zIndex: 3,
+              animation: "sys3dHouseBuild 3.2s ease-in-out infinite"
+            }}
+          >
+            {/* ৩ডি ছাদ */}
+            <div
+              style={{
+                width: "0",
+                height: "0",
+                borderLeft: "72px solid transparent",
+                borderRight: "72px solid transparent",
+                borderBottom: "46px solid #d97706",
+                filter: "drop-shadow(0 6px 10px rgba(0,0,0,0.55))",
+                animation: "sys3dRoofDrop 3s ease-in-out infinite"
+              }}
+            />
+            {/* ৩ডি কাঠের দেয়াল ও দরজা */}
+            <div
+              style={{
+                width: "104px",
+                height: "66px",
+                background:
+                  "repeating-linear-gradient(90deg, #92400e 0px, #92400e 14px, #78350f 14px, #78350f 16px)",
+                border: "2px solid #fbbf24",
+                borderTop: "none",
+                borderRadius: "0 0 10px 10px",
+                boxShadow: "0 14px 24px rgba(0,0,0,0.65)",
+                display: "flex",
+                alignItems: "flex-end",
+                justifyContent: "space-around",
+                padding: "0 10px 6px 10px",
+                boxSizing: "border-box"
+              }}
+            >
+              <div
+                style={{
+                  width: "22px",
+                  height: "22px",
+                  borderRadius: "4px",
+                  background: "#fef08a",
+                  border: "1.5px solid #f59e0b",
+                  boxShadow: "0 0 10px rgba(254, 240, 138, 0.7)",
+                  marginBottom: "14px"
+                }}
+              />
+              <div
+                style={{
+                  width: "24px",
+                  height: "36px",
+                  borderRadius: "5px 5px 0 0",
+                  background: "#451a03",
+                  border: "1.5px solid #fbbf24"
+                }}
+              />
+            </div>
+          </div>
+
+          {/* বাম পাশের কাঠমিস্ত্রি ও কুঠার */}
+          <div
+            style={{
+              position: "absolute",
+              left: "16px",
+              bottom: "16px",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              zIndex: 4,
+              animation: "sys3dWorkerBounce 1.1s ease-in-out infinite"
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "2px" }}>
+              <span style={{ fontSize: "28px", filter: "drop-shadow(0 6px 8px rgba(0,0,0,0.6))" }}>
+                👷‍♂️
+              </span>
+              <span
+                style={{
+                  fontSize: "22px",
+                  transformOrigin: "bottom left",
+                  animation: "sys3dChopSwingLeft 0.9s ease-in-out infinite"
+                }}
+              >
+                🪓
+              </span>
+            </div>
+            <span
+              style={{
+                fontSize: "9px",
+                fontWeight: "800",
+                color: "#fef08a",
+                background: "rgba(0,0,0,0.55)",
+                padding: "2px 6px",
+                borderRadius: "6px",
+                marginTop: "2px"
+              }}
+            >
+              কাঠ কাটা চলছে
+            </span>
+          </div>
+
+          {/* ডান পাশের কাঠমিস্ত্রি ও হাতুড়ি/কুঠার */}
+          <div
+            style={{
+              position: "absolute",
+              right: "16px",
+              bottom: "16px",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              zIndex: 4,
+              animation: "sys3dWorkerBounce 1.1s ease-in-out 0.35s infinite"
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "2px" }}>
+              <span
+                style={{
+                  fontSize: "22px",
+                  transformOrigin: "bottom right",
+                  animation: "sys3dChopSwingRight 0.9s ease-in-out 0.2s infinite"
+                }}
+              >
+                🔨
+              </span>
+              <span style={{ fontSize: "28px", filter: "drop-shadow(0 6px 8px rgba(0,0,0,0.6))" }}>
+                🧑‍🔧
+              </span>
+            </div>
+            <span
+              style={{
+                fontSize: "9px",
+                fontWeight: "800",
+                color: "#fde68a",
+                background: "rgba(0,0,0,0.55)",
+                padding: "2px 6px",
+                borderRadius: "6px",
+                marginTop: "2px"
+              }}
+            >
+              ঘর আপডেট
+            </span>
+          </div>
+
+          {/* সামনের দিকে স্লাইড হওয়া কাঠের তক্তা */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: "6px",
+              left: "50%",
+              width: "92px",
+              height: "12px",
+              borderRadius: "4px",
+              background: "linear-gradient(90deg, #b45309, #f59e0b, #92400e)",
+              border: "1px solid #fde047",
+              boxShadow: "0 6px 14px rgba(0,0,0,0.65)",
+              animation: "sys3dPlankSlide 2.2s ease-in-out infinite",
+              zIndex: 5
+            }}
+          />
+        </div>
+
+        <div
+          style={{
+            marginTop: "14px",
+            padding: "10px 12px",
+            borderRadius: "12px",
+            background: "rgba(245, 158, 11, 0.1)",
+            border: "1px dashed rgba(250, 204, 21, 0.45)",
+            fontSize: "11.5px",
+            color: "#fef3c7",
+            fontWeight: "700"
+          }}
+        >
+          🏠 নতুন সিস্টেম ঘর তৈরি সম্পন্ন হলেই সব ফিচার স্বাভাবিক হবে
+        </div>
+      </div>
+    </div>
+  );
+}
+
 if (typeof document !== "undefined") {
   const styleSheet = document.createElement("style");
   styleSheet.type = "text/css";
@@ -1090,6 +1435,7 @@ export default function OneTime() {
   if (loading) {
     return (
       <div style={styles.loadingPage}>
+        <SystemUpgrade3DOverlay />
         <div style={{ textAlign: "center" }}>
           <div style={styles.spinner}></div>
           <h3 style={{ color: "#f59e0b", marginTop: "14px", fontSize: "18px", fontWeight: "700" }}>Loading Dashboard...</h3>
@@ -1102,6 +1448,7 @@ export default function OneTime() {
 
   return (
     <div style={styles.page}>
+      <SystemUpgrade3DOverlay />
       {showExpiryWarningModal && (
         <div style={styles.modalOverlay}>
           <div style={styles.kycAlertPopupCard}>
@@ -3408,286 +3755,4 @@ const styles = {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: "10px"
-  },
-  liveUpdatesPill: {
-    background: "rgba(245, 158, 11, 0.2)",
-    color: "#facc15",
-    fontSize: "9px",
-    padding: "2px 6px",
-    borderRadius: "10px",
-    fontWeight: "bold"
-  },
-  viewToggleBtn: {
-    background: "rgba(250, 204, 21, 0.15)",
-    border: "1px solid #facc15",
-    color: "#facc15",
-    padding: "6px 16px",
-    borderRadius: "20px",
-    fontSize: "11px",
-    fontWeight: "bold",
-    cursor: "pointer"
-  },
-  tableResponsiveWrapper: {
-    overflowX: "auto"
-  },
-  goldTable: {
-    width: "100%",
-    borderCollapse: "collapse",
-    fontSize: "11px"
-  },
-  goldTh: {
-    textAlign: "left",
-    padding: "8px",
-    color: "#9ca3af",
-    borderBottom: "1px solid rgba(255,255,255,0.1)"
-  },
-  goldTr: {
-    borderBottom: "1px solid rgba(255,255,255,0.05)",
-    cursor: "pointer"
-  },
-  goldTd: {
-    padding: "8px",
-    color: "#f3f4f6"
-  },
-  emptyTableTd: {
-    textAlign: "center",
-    padding: "16px",
-    color: "#6b7280"
-  },
-  footerBar: {
-    textAlign: "center",
-    padding: "12px 0",
-    borderTop: "1px solid rgba(255, 255, 255, 0.1)"
-  },
-  footerTagline: {
-    fontSize: "11px",
-    color: "#cbd5e1",
-    margin: "0 0 4px 0"
-  },
-  footerCopyRow: {
-    fontSize: "10px",
-    color: "#64748b"
-  },
-  modalOverlay: {
-    position: "fixed",
-    inset: 0,
-    background: "rgba(0,0,0,0.82)",
-    backdropFilter: "blur(6px)",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    zIndex: 99999,
-    padding: "12px"
-  },
-  modalCardDark: {
-    background: "#111827",
-    border: "1px solid #facc15",
-    borderRadius: "16px",
-    padding: "16px",
-    width: "100%",
-    maxWidth: "360px"
-  },
-  withdrawModalCardDark: {
-    background: "#111827",
-    borderRadius: "16px",
-    padding: "16px",
-    width: "100%",
-    maxWidth: "360px",
-    border: "1px solid #facc15"
-  },
-  withdrawBalanceCard: {
-    padding: "12px",
-    borderRadius: "10px",
-    border: "1px solid",
-    textAlign: "center"
-  },
-  modalHeader: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: "12px"
-  },
-  closeBtnDark: {
-    background: "none",
-    border: "none",
-    color: "#fff",
-    fontSize: "16px",
-    cursor: "pointer"
-  },
-  goldSubmitBtn: {
-    width: "100%",
-    height: "38px",
-    background: "linear-gradient(135deg, #fef08a 0%, #f59e0b 100%)",
-    border: "none",
-    borderRadius: "8px",
-    color: "#000",
-    fontWeight: "bold",
-    fontSize: "12px",
-    cursor: "pointer"
-  },
-  labelDark: {
-    fontSize: "11px",
-    fontWeight: "700",
-    color: "#e2e8f0"
-  },
-  inputModalDark: {
-    width: "100%",
-    height: "38px",
-    borderRadius: "8px",
-    border: "1px solid #334155",
-    background: "#0f2138",
-    color: "#fff",
-    padding: "0 10px",
-    fontSize: "12px",
-    boxSizing: "border-box"
-  },
-  fileInputDark: { width: "100%", fontSize: "11px", color: "#cbd5e1" },
-  walletBoxDark: {
-    background: "#040d1a",
-    padding: "10px",
-    borderRadius: "8px",
-    border: "1px solid #1e293b"
-  },
-  walletAddrRow: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "6px"
-  },
-  walletText: { fontSize: "10px", wordBreak: "break-all", color: "#fff" },
-  copyBtn: {
-    background: "#f59e0b",
-    color: "#000",
-    border: "none",
-    padding: "4px 8px",
-    borderRadius: "4px",
-    cursor: "pointer",
-    fontSize: "10px",
-    fontWeight: "bold"
-  },
-  drawerOverlay: {
-    position: "fixed",
-    inset: 0,
-    background: "rgba(0, 0, 0, 0.75)",
-    backdropFilter: "blur(4px)",
-    zIndex: 100002,
-    display: "flex",
-    justifyContent: "flex-start",
-    transition: "opacity 0.3s ease, visibility 0.3s ease"
-  },
-  drawerContainer: {
-    position: "fixed",
-    top: 0,
-    bottom: 0,
-    left: 0,
-    background: "#0b0f19",
-    width: "230px",
-    height: "100vh",
-    padding: "12px 8px",
-    display: "flex",
-    flexDirection: "column",
-    boxShadow: "10px 0 30px rgba(0,0,0,0.85)",
-    borderRight: "1px solid #1f2937",
-    transform: "translateX(-100%)",
-    transition: "transform 0.3s ease",
-    zIndex: 100003
-  },
-  drawerHeader: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: "10px",
-    paddingBottom: "8px",
-    borderBottom: "1px solid rgba(255, 255, 255, 0.1)"
-  },
-  drawerBrand: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: "4px"
-  },
-  drawerLogoWrapper: {
-    width: "36px",
-    height: "36px",
-    borderRadius: "50%",
-    background: "#f59e0b",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center"
-  },
-  drawerLogoImg: {
-    width: "22px",
-    height: "22px",
-    objectFit: "contain"
-  },
-  drawerLogoText: {
-    margin: 0,
-    fontSize: "14px",
-    fontWeight: "900",
-    color: "#ffffff"
-  },
-  drawerLogoSubtext: {
-    fontSize: "9px",
-    color: "#facc15"
-  },
-  drawerScrollArea: {
-    flex: 1,
-    overflowY: "auto",
-    display: "flex",
-    flexDirection: "column",
-    gap: "10px"
-  },
-  drawerNavList: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "6px"
-  },
-  drawerNavItem: {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    padding: "8px 12px",
-    background: "rgba(255, 255, 255, 0.05)",
-    border: "1px solid rgba(255, 255, 255, 0.1)",
-    borderRadius: "8px",
-    color: "#ffffff",
-    fontSize: "12px",
-    fontWeight: "600",
-    cursor: "pointer",
-    textAlign: "left"
-  },
-  drawerNavItemActive: {
-    background: "#f59e0b",
-    color: "#000",
-    fontWeight: "bold"
-  },
-  drawerNavIcon: {
-    fontSize: "14px"
-  },
-  drawerNavText: {
-    flex: 1
-  },
-  drawerNavDashboard: { background: "rgba(59, 130, 246, 0.15)", border: "1px solid rgba(59, 130, 246, 0.3)" },
-  drawerNavMyInvestment: { background: "rgba(16, 185, 129, 0.15)", border: "1px solid rgba(16, 185, 129, 0.3)" },
-  drawerNavSaveMoney: { background: "rgba(245, 158, 11, 0.15)", border: "1px solid rgba(245, 158, 11, 0.3)" },
-  drawerNavOneTime: { background: "rgba(168, 85, 247, 0.15)", border: "1px solid rgba(168, 85, 247, 0.3)" },
-  drawerNavPlan: { background: "rgba(6, 182, 212, 0.15)", border: "1px solid rgba(6, 182, 212, 0.3)" },
-  drawerNavAddFund: { background: "rgba(20, 184, 166, 0.15)", border: "1px solid rgba(20, 184, 166, 0.3)" },
-  drawerNavRefer: { background: "rgba(236, 72, 153, 0.15)", border: "1px solid rgba(236, 72, 153, 0.3)" },
-  drawerNavWithdraw: { background: "rgba(249, 115, 22, 0.15)", border: "1px solid rgba(249, 115, 22, 0.3)" },
-  drawerNavDailyReward: { background: "rgba(244, 63, 94, 0.15)", border: "1px solid rgba(244, 63, 94, 0.15)" },
-  drawerNavInvestmentAssistant: { background: "rgba(2, 132, 199, 0.15)", border: "1px solid rgba(2, 132, 199, 0.3)" },
-  drawerNavSupport: { background: "gray", border: "1px solid gray" },
-  treePlantOnlyWrapper: {
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: "10px"
-  },
-  treePlantOnlyImg: {
-    width: "80px",
-    height: "auto",
-    opacity: 0.8
-  }
-};
+    margin
