@@ -118,7 +118,7 @@ function SystemUpgrade3DOverlay() {
             lineHeight: "1.5"
           }}
         >
-          "The system's fields and structure are being updated anew. Please wait a moment."
+          The system fields and structure are being updated anew Please wait a moment
         </p>
 
         {/* 3D কাঠ ও কাঠমিস্ত্রি দিয়ে নতুন ঘর বানানোর অ্যানিমেশন সিন */}
@@ -264,7 +264,7 @@ function SystemUpgrade3DOverlay() {
                 marginTop: "2px"
               }}
             >
-               "Wood is being cut."
+               Wood is being cut
             </span>
           </div>
 
@@ -306,7 +306,7 @@ function SystemUpgrade3DOverlay() {
                 marginTop: "2px"
               }}
             >
-               "House Update" 
+               House Update
             </span>
           </div>
 
@@ -340,7 +340,7 @@ function SystemUpgrade3DOverlay() {
             fontWeight: "700"
           }}
         >
-          🏠 "All features will return to normal once the creation of the new system room is complete."
+          🏠 All features will return to normal once the creation of the new system room is complete
         </div>
       </div>
     </div>
